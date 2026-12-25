@@ -228,9 +228,9 @@ const run = async () => {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 900 });
       await page.setExtraHTTPHeaders({ "Accept-Language": "fr-FR,fr;q=0.9" });
-      // La détection de langue lit `localStorage` avant `navigator`. Sans cette
-      // ligne, le prerendu parlerait la langue de la machine de build : français
-      // ici, anglais sur le conteneur Vercel.
+      // Ceinture : la détection de langue ne lit plus que `localStorage`
+      // (`src/i18n/index.ts`), et sans choix enregistré le site est français.
+      // Cette ligne garde le prerendu français même si `navigator` y revenait.
       await page.evaluateOnNewDocument(() => {
         try {
           localStorage.setItem("i18nextLng", "fr");

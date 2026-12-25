@@ -19,8 +19,17 @@ i18n
     interpolation: {
       escapeValue: false,
     },
+    // La langue ne se devine PAS d'après le navigateur (25/12/2026). Le site est
+    // français, le corps des articles n'existe qu'en français : sans choix
+    // enregistré, on sert le français. L'anglais et l'espagnol se choisissent au
+    // sélecteur de l'en-tête, qui l'enregistre dans `localStorage`.
+    //
+    // Ce que `navigator` coûtait : Googlebot rend les pages en `en-US`, sans
+    // stockage. Il recevait donc le titre, le `h1` et la description en anglais
+    // par-dessus le HTML prérendu en français, sur un article français. Lu dans
+    // la Search Console (« Tester l'URL active », HTML de la page testée).
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       caches: ['localStorage'],
     },
   });
